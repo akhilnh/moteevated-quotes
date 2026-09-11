@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Quote — Moteevated</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="brandbar">
+      <span class="mark">MOTEEVATED</span>
+      <span class="tag">Custom DTF Printing</span>
+    </div>
+
+    <h1>Tell us what you're printing.</h1>
+    <p class="lede">Fill this out and it goes straight into our queue — no email client required, no guessing whether it went through.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="errors">
+          {% for category, message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+      <fieldset>
+        <div class="grid-2">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="{{ form.get('name', '') }}" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ form.get('email', '') }}" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="phone">Phone <span class="hint">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" value="{{ form.get('phone', '') }}">
+          </div>
+          <div>
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" value="{{ form.get('quantity', '') }}" required>
+          </div>
+        </div>
+
+        <div>
+          <label for="garment_type">Garment type</label>
+          <select id="garment_type" name="garment_type">
+            <option value="T-Shirt">T-Shirt</option>
+            <option value="Hoodie">Hoodie</option>
+            <option value="Long Sleeve">Long Sleeve</option>
+            <option value="Tank Top">Tank Top</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sizes">Sizes needed <span class="hint">e.g. "10 S, 20 M, 15 L, 5 XL"</span></label>
+          <input type="text" id="sizes" name="sizes" value="{{ form.get('sizes', '') }}">
+        </div>
+
+        <div>
+          <label>Print locations</label>
+          <div class="checkgroup">
+            <label><input type="checkbox" name="print_locations" value="Front"> Front</label>
+            <label><input type="checkbox" name="print_locations" value="Back"> Back</label>
+            <label><input type="checkbox" name="print_locations" value="Left Chest"> Left Chest</label>
+            <label><input type="checkbox" name="print_locations" value="Sleeve"> Sleeve</label>
+          </div>
+        </div>
+
+        <div>
+          <label for="design_notes">Design details <span class="hint">colors, deadline, artwork link, anything else</span></label>
+          <textarea id="design_notes" name="design_notes">{{ form.get('design_notes', '') }}</textarea>
+        </div>
+
+        <button type="submit">Send quote request</button>
+      </fieldset>
+    </form>
+  </div>
+</body>
+</html>

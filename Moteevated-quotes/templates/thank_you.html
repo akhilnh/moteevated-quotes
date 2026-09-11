@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request received — Moteevated</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="confirm">
+    <span class="stamp">RECEIVED</span>
+    <h1>Got it.</h1>
+    <p class="lede">Your quote request is in our queue — not sitting in an inbox waiting for someone to notice it. We'll follow up by email with pricing and next steps.</p>
+    <p><a href="{{ url_for('quote_form') }}">Submit another request</a></p>
+  </div>
+</body>
+</html>

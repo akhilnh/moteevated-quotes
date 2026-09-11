@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Dashboard — Moteevated</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <div class="brandbar" style="border:none;padding:0;margin:0;">
+        <span class="mark">MOTEEVATED</span>
+      </div>
+      <span class="tag">Lead Dashboard</span>
+    </div>
+
+    <div class="counts">
+      <a class="count-pill {{ 'active' if active_filter == 'All' else '' }}" href="{{ url_for('dashboard', status='All') }}">All ({{ counts.values() | sum }})</a>
+      {% for s in statuses %}
+        <a class="count-pill {{ 'active' if active_filter == s else '' }}" href="{{ url_for('dashboard', status=s) }}">{{ s }} ({{ counts[s] }})</a>
+      {% endfor %}
+    </div>
+
+    {% if quotes %}
+    <table>
+      <thead>
+        <tr>
+          <th>Received</th>
+          <th>Customer</th>
+          <th>Garment</th>
+          <th>Qty</th>
+          <th>Sizes</th>
+          <th>Print locations</th>
+          <th>Notes</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in quotes %}
+        <tr>
+          <td data-label="Received">{{ q['created_at'].replace('T', ' ') }}</td>
+          <td data-label="Customer">
+            <strong>{{ q['name'] }}</strong><br>
+            <span class="hint">{{ q['email'] }}{% if q['phone'] %} · {{ q['phone'] }}{% endif %}</span>
+          </td>
+          <td data-label="Garment">{{ q['garment_type'] }}</td>
+          <td data-label="Qty">{{ q['quantity'] }}</td>
+          <td data-label="Sizes">{{ q['sizes'] }}</td>
+          <td data-label="Print locations">{{ q['print_locations'] }}</td>
+          <td data-label="Notes">{{ q['design_notes'] }}</td>
+          <td data-label="Status">
+            <form method="post" action="{{ url_for('update_status', quote_id=q['id']) }}">
+              <select class="status-select" name="status" onchange="this.form.submit()">
+                {% for s in statuses %}
+                  <option value="{{ s }}" {{ 'selected' if q['status'] == s else '' }}>{{ s }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <div class="empty">No quote requests yet for this filter.</div>
+    {% endif %}
+  </div>
+</body>
+</html>
