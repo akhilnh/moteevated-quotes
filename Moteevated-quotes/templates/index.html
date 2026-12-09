@@ -27,6 +27,7 @@
     {% endwith %}
 
     <form method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
       <fieldset>
         <div class="grid-2">
           <div>
