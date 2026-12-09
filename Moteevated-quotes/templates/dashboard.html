@@ -15,6 +15,11 @@
       <span class="tag">Lead Dashboard</span>
     </div>
 
+    <form method="post" action="{{ url_for('logout') }}" style="margin: 0 0 20px auto; text-align: right;">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Log out</button>
+    </form>
+
     <div class="counts">
       <a class="count-pill {{ 'active' if active_filter == 'All' else '' }}" href="{{ url_for('dashboard', status='All') }}">All ({{ counts.values() | sum }})</a>
       {% for s in statuses %}
@@ -51,6 +56,7 @@
           <td data-label="Notes">{{ q['design_notes'] }}</td>
           <td data-label="Status">
             <form method="post" action="{{ url_for('update_status', quote_id=q['id']) }}">
+              <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
               <select class="status-select" name="status" onchange="this.form.submit()">
                 {% for s in statuses %}
                   <option value="{{ s }}" {{ 'selected' if q['status'] == s else '' }}>{{ s }}</option>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard sign in — Moteevated</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <div class="brandbar"><span class="mark">MOTEEVATED</span><span class="tag">Private dashboard</span></div>
+    <h1>Sign in</h1>
+    <p class="lede">This area is for authorised staff only.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="errors">{% for category, message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <form method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required></div>
+      <div><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>
